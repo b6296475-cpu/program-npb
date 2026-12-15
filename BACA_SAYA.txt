@@ -1,0 +1,28 @@
+TES OTOMATIS NPB NYELL
+======================
+Mengecek logika inti LINE00, FRAC/KDSB/MINOR, KKSO, EXPDATE (+ alat banding DBF FoxPro),
+pengamanan backup SUMBER, dan aturan menggabungkan akun login antar komputer (penghapusan akun, sandi baru).
+Tes membaca index.html langsung - tidak mengubah apa pun,
+tidak butuh internet, tidak butuh paket tambahan.
+
+Perlu: Node.js (versi 18 ke atas) - https://nodejs.org
+
+Cara pakai (Command Prompt):
+    cd folder-tes-ini
+    node jalankan_tes.js "C:\NPB_NYELL\update\index.html"
+
+Jalankan sebagian saja (filter nama):
+    node jalankan_tes.js "C:\NPB_NYELL\update\index.html" frac
+
+Hasil: daftar "ok" / "GAGAL" per pemeriksaan, lalu TOTAL lulus/gagal.
+Kode keluar 1 bila ada yang gagal (bisa dipakai di skrip).
+
+Jalankan setiap kali index.html diganti/diperbarui.
+
+Isi:
+    jalankan_tes.js        pemicu
+    lib\                   alat bantu (folder palsu di memori, penulis DBF uji)
+    tes\*.test.js          kasus uji (nilai harapan dihitung tangan dari aturan program FoxPro)
+
+Batas: ini tes logika (bukan tampilan). Tidak menggantikan pencocokan dengan hasil FoxPro asli
+- untuk itu pakai kartu "Banding dengan hasil FoxPro" di menu EXPDATE.
